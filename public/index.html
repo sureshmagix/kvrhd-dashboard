@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KVRHD Fan Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>KVRHD Fan Monitoring Dashboard</h1>
+      <p>Live MQTT fan status, ON/OFF history and estimated power usage</p>
+    </div>
+
+    <div id="mqttStatus" class="status-badge disconnected">
+      MQTT Disconnected
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards" id="fanCards"></section>
+
+    <section class="summary-grid">
+      <div class="panel">
+        <h2>Today ON/OFF Count</h2>
+        <canvas id="eventChart"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>Today Energy Usage</h2>
+        <canvas id="energyChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Last 7 Days Energy Usage</h2>
+      <canvas id="dailyEnergyChart"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Fan Events</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Fan</th>
+            <th>Event</th>
+            <th>Topic</th>
+            <th>Payload</th>
+          </tr>
+        </thead>
+        <tbody id="eventsTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
